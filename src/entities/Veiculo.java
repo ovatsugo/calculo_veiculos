@@ -53,5 +53,17 @@ public abstract class Veiculo implements Locavel {
         return String.format("[%s] Placa: %s | Modelo: %s | Diária: R$ %.2f | %s",
                 getTipo(), placa, modelo, valorDiaria, disponivel ? "Disponível" : "Locado");
     }
+    
+    public void marcarComoLocado() throws RegraNegocioException {
+        if (!disponivel) {
+            throw new RegraNegocioException("Veículo indisponível para locação.");
+        }
+        disponivel = false;
+    }
+
+    public void marcarComoDisponivel() {
+        disponivel = true;
+    }
 
 }
+
