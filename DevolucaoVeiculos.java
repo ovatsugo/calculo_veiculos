@@ -1,0 +1,25 @@
+package entities;
+
+public class DevolucaoVeiculos {
+    private final java.util.List<Locacao> locacoes;
+    public DevolucaoVeiculos(java.util.List<Locacao> locacoes) throws RegraNegocioException {
+        if (locacoes == null) {
+            throw new RegraNegocioException("A lista não pode ficar sem valor/es.");
+        }
+        this.locacoes = locacoes;
+    }
+    public Locacao devolver(String placa) throws RegraNegocioException {
+        if (placa == null) {
+            throw new RegraNegocioException("A placa não pode estar com esses valores invalidos.");
+        }
+        placa = placa.trim().toUpperCase();
+        for (Locacao l : locacoes) {
+            if (l.isAtiva() && l.getVeiculo().getPlaca().equals(placa)) {
+                l.encerrar();
+                l.getVeiculo().marcarComoDisponivel();
+                return l;
+            }
+        }
+        throw new RegraNegocioException("Não foi encontrado uma locação ativa para está placa " + placa + ".");
+    }
+}
