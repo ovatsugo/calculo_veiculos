@@ -1,0 +1,34 @@
+package entities;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+public class RegistroLocacoes {
+	private final CadastroClientes cadastroClientes;
+	private final ConsultaVeiculos consultaVeiculos;
+	private final List<Locacao> locacoes = new ArrayList<>();
+
+	public RegistroLocacoes(CadastroClientes cadastroClientes, ConsultaVeiculos consultaVeiculos)
+			throws RegraNegocioException {
+		if (cadastroClientes == null || consultaVeiculos == null) {
+			throw new RegraNegocioException("O registro de locações precisa dos cadastros de clientes e veículos.");
+		}
+		this.cadastroClientes = cadastroClientes;
+		this.consultaVeiculos = consultaVeiculos;
+	}
+
+	public Locacao registrarLocacao(int idCliente, String placa, int dias) throws RegraNegocioException {
+		Cliente cliente = cadastroClientes.buscarPorId(idCliente);
+		Veiculo veiculo = consultaVeiculos.buscarPorPlaca(placa);
+
+		Locacao locacao = new Locacao(cliente, veiculo, dias); 
+		veiculo.marcarComoLocado(); 
+		locacoes.add(locacao); 
+		return locacao;
+	}
+
+	public List<Locacao> listar() {
+        return Collections.unmodifiableList(locacoes);
+    }
+}
