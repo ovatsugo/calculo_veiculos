@@ -21,7 +21,10 @@ public class RegistroLocacoes {
 	public Locacao registrarLocacao(int idCliente, String placa, int dias) throws RegraNegocioException {
 		Cliente cliente = cadastroClientes.buscarPorId(idCliente);
 		Veiculo veiculo = consultaVeiculos.buscarPorPlaca(placa);
-
+		
+		if(!veiculo.isDisponivel()) {
+			throw new RegraNegocioException("Veículo: "+veiculo.getPlaca()+" indisponível para locação.");
+		}
 		Locacao locacao = new Locacao(cliente, veiculo, dias); 
 		veiculo.marcarComoLocado(); 
 		locacoes.add(locacao); 
