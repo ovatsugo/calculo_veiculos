@@ -1,4 +1,9 @@
-package entities;
+package services;
+
+import entities.Cliente;
+import entities.Locacao;
+import exceptions.RegraNegocioException;
+import entities.Veiculo;
 
 import java.util.ArrayList;
 import java.util.Collections;

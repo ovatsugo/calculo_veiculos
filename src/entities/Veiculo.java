@@ -1,5 +1,7 @@
 package entities;
 
+import exceptions.RegraNegocioException;
+
 public abstract class Veiculo implements Locavel {
     private final String placa;
     private String modelo;

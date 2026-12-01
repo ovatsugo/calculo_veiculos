@@ -1,5 +1,7 @@
 package entities;
 
+import exceptions.RegraNegocioException;
+
 public class Carro extends Veiculo {
 	private static final double taxaFixa = 40.0;
 

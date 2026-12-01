@@ -1,5 +1,7 @@
 package entities;
 
+import exceptions.RegraNegocioException;
+
 public class Moto extends Veiculo {
 	private static final int diasParaDesconto = 7;
 	private static final double desconto = 0.10;

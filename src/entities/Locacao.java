@@ -1,5 +1,7 @@
 package entities;
 
+import exceptions.RegraNegocioException;
+
 public class Locacao {
 	private final Cliente cliente;
 	private final Veiculo veiculo;
