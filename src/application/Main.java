@@ -4,15 +4,15 @@ import java.util.Scanner;
 import java.util.List;
 
 import entities.Veiculo;
-import entities.CadastroClientes;
-import entities.CadastroVeiculos;
+import services.CadastroClientes;
+import services.CadastroVeiculos;
 import entities.Cliente;
-import entities.ConsultaVeiculos;
-import entities.DevolucaoVeiculos;
+import services.ConsultaVeiculos;
+import services.DevolucaoVeiculos;
 import entities.Locacao;
 import entities.Locavel;
-import entities.RegistroLocacoes;
-import entities.RegraNegocioException;
+import services.RegistroLocacoes;
+import exceptions.RegraNegocioException;
 
 public class Main {
 

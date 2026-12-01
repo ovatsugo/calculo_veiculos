@@ -1,4 +1,7 @@
-package entities;
+package services;
+
+import entities.Cliente;
+import exceptions.RegraNegocioException;
 
 import java.util.ArrayList;
 import java.util.Collections;
