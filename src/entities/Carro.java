@@ -1,6 +1,7 @@
 package entities;
 
 public class Carro extends Veiculo {
+	private static final double taxaFixa = 40.0;
 
     public Carro(String placa, String modelo, double valorDiaria) throws RegraNegocioException {
         super(placa, modelo, valorDiaria);
@@ -11,6 +12,9 @@ public class Carro extends Veiculo {
     }
     @Override
     public double calcularValorLocacao(int dias) throws RegraNegocioException {
-        throw new UnsupportedOperationException("RF05: cálculo de carro ainda não implementado.");
+       if(dias <= 0) {
+    	   throw new RegraNegocioException("A quantidade de dias deve ser maior que zero!");
+       }
+       return (getValorDiaria() * dias) + taxaFixa; 
     }
 }
