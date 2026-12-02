@@ -2,14 +2,26 @@ package entities;
 
 import exceptions.RegraNegocioException;
 
+import java.time.LocalDateTime;
+
 public class Locacao {
 	private final Cliente cliente;
 	private final Veiculo veiculo;
 	private final int dias;
 	private final double valorTotal;
 	private boolean ativa;
+	// Campos usados pela persistência (bônus JDBC) e pela interface gráfica.
+	private int id;
+	private final LocalDateTime dataRetirada;
+	private LocalDateTime dataDevolucao;
 
 	public Locacao(Cliente cliente, Veiculo veiculo, int dias) throws RegraNegocioException {
+		this(cliente, veiculo, dias, LocalDateTime.now(), null);
+	}
+
+	// Construtor usado ao recuperar uma locação gravada no banco de dados.
+	public Locacao(Cliente cliente, Veiculo veiculo, int dias, LocalDateTime dataRetirada,
+			LocalDateTime dataDevolucao) throws RegraNegocioException {
 		if (cliente == null) {
 			throw new RegraNegocioException("A locação precisa de um cliente.");
 		}
@@ -23,7 +35,32 @@ public class Locacao {
 		this.veiculo = veiculo;
 		this.dias = dias;
 		this.valorTotal = veiculo.calcularValorLocacao(dias);
-		this.ativa = true;
+		this.dataRetirada = dataRetirada != null ? dataRetirada : LocalDateTime.now();
+		this.dataDevolucao = dataDevolucao;
+		this.ativa = dataDevolucao == null;
+	}
+
+	public int getId() {
+		return id;
+	}
+
+	public void setId(int id) throws RegraNegocioException {
+		if (id <= 0) {
+			throw new RegraNegocioException("O identificador da locação deve ser maior que zero.");
+		}
+		this.id = id;
+	}
+
+	public LocalDateTime getDataRetirada() {
+		return dataRetirada;
+	}
+
+	public LocalDateTime getDataDevolucao() {
+		return dataDevolucao;
+	}
+
+	public LocalDateTime getDataPrevistaDevolucao() {
+		return dataRetirada.plusDays(dias);
 	}
 
 	public Cliente getCliente() {
@@ -51,6 +88,7 @@ public class Locacao {
 			throw new RegraNegocioException("Esta locação já foi encerrada.");
 		}
 		ativa = false;
+		dataDevolucao = LocalDateTime.now();
 	}
 
 	@Override
