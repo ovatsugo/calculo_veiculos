@@ -6,7 +6,6 @@
 **Professor:** Victor Ferreira  
 **Grupo:** Ana Clara Pacheco, Gustavo Bruno, Laura da Rocha, Matheus Audiere, Nicoli Félix
 
-> **Repositório-modelo.** Substitua os campos entre colchetes, registre as decisões reais do grupo e implemente o projeto. Este modelo não contém a solução do sistema.
 
 ## 1. Identificação e prazos
 
@@ -30,7 +29,7 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 
 | Integrante | GitHub | Responsabilidades planejadas | Entregas efetivamente realizadas | Evidências (commits/PRs) |
 |---|---|---|---|---|
-| Nicoli Félix Assunção | @nicole-felix | **RF01** — Cadastro de carros e motocicletas sem placa duplicada.| • **Modelo base:** `RegraNegocioException`, interface Locável e classe abstrata `Veiculo` com validações.<br>• **Especializações:** Classes `Carro` e `Moto`.<br>• **Regras e Menu:** `CadastroVeiculos` com bloqueio de placa duplicada e opção no menu `Main`.<br>• **Arquitetura:** Reorganização dos pacotes em `entities`, `services` e `exceptions`.|**Commits:**<br>• Exceção de negócio: [`10dc496`](https://github.com/ovatsugo/calculo_veiculos/commit/10dc496);<br>• Interface `Locavel`:[`89f8750`](https://github.com/ovatsugo/calculo_veiculos/commit/89f8750);<br>• Classe `Veiculo`: [`4872e52`](https://github.com/ovatsugo/calculo_veiculos/commit/4872e52);<br>• Classe `Carro`:[`776b946`](https://github.com/ovatsugo/calculo_veiculos/commit/776b946);<br>• Classe `Moto`:[`166ccd1`](https://github.com/ovatsugo/calculo_veiculos/commit/166ccd1);<br>• `CadastroVeiculos`: [`a39aff4`](https://github.com/ovatsugo/calculo_veiculos/commit/a39aff4);<br>• Reorganização dos pacotes:[`92df9a4`](https://github.com/ovatsugo/calculo_veiculos/commit/92df9a4)<br><br>**PRs:**<br>• Cadastro: [#1](https://github.com/ovatsugo/calculo_veiculos/pull/1);<br>• Pacotes: [#3](https://github.com/ovatsugo/calculo_veiculos/pull/3);<br>• Menu: [#4] (em revisão).|
+| Nicoli Félix Assunção | @nicole-felix | **RF01** — Cadastro de carros e motocicletas sem placa duplicada.| • **Modelo base:** `RegraNegocioException`, interface `Locavel` e classe abstrata `Veiculo` com validações.<br>• **Especializações:** Classes `Carro` e `Moto`.<br>• **Regras e Menu:** `CadastroVeiculos` com bloqueio de placa duplicada e opção no menu `Main`.<br>• **Arquitetura:** Reorganização dos pacotes em `entities`, `services` e `exceptions`.|**Commits:**<br>• Exceção de negócio: [`10dc496`](https://github.com/ovatsugo/calculo_veiculos/commit/10dc496);<br>• Interface `Locavel`:[`89f8750`](https://github.com/ovatsugo/calculo_veiculos/commit/89f8750);<br>• Classe `Veiculo`: [`4872e52`](https://github.com/ovatsugo/calculo_veiculos/commit/4872e52);<br>• Classe `Carro`:[`776b946`](https://github.com/ovatsugo/calculo_veiculos/commit/776b946);<br>• Classe `Moto`:[`166ccd1`](https://github.com/ovatsugo/calculo_veiculos/commit/166ccd1);<br>• `CadastroVeiculos`: [`a39aff4`](https://github.com/ovatsugo/calculo_veiculos/commit/a39aff4);<br>• Reorganização dos pacotes:[`92df9a4`](https://github.com/ovatsugo/calculo_veiculos/commit/92df9a4);<br>• Opção de cadastro no menu: [`9ae710b`](https://github.com/ovatsugo/calculo_veiculos/commit/9ae710b)<br><br>**PRs:**<br>• Cadastro: [#1](https://github.com/ovatsugo/calculo_veiculos/pull/1);<br>• Pacotes: [#3](https://github.com/ovatsugo/calculo_veiculos/pull/3);<br>• Menu: [#4](https://github.com/ovatsugo/calculo_veiculos/pull/4).|
 | [Gustavo Bruno Granja] | [@ovatsugo] | [**RF02**Cadastro de clientes com identificador único e CPF sem duplicidade.] e [**RF03** — Listagem e consulta de veículos por placa e disponibilidade] | [Preencher após implementação] | [Links para commits/PRs] |
 | [Laura da Rocha Correia] | [@codedbylaura] | [**RF04** — Registro de locação com cliente, veículo disponível e dias válidos.] e [**RF05** — Cálculo polimórfico: carro (diária × dias + R$ 40,00); motocicleta (diária × dias, com 10% de desconto a partir de sete dias).] | [Preencher após implementação] | [Links para commits/PRs] |
 | Matheus Audiere da Silva Oliveira | @mateusaudiere | **RF06** — Devolução e liberação do veículo. Bônus: banco de dados e interface gráfica. | • **RF06:** classe `DevolucaoVeiculos` (encerra a locação ativa da placa e libera o veículo) e opção 5 do menu.<br>• **Bônus banco:** H2 via JDBC (`persistence`, `database/schema.sql`), persistência entre execuções com transação.<br>• **Bônus interface:** interface web (`web/`, `src/web`, `MainWeb`) integrada a cadastro, consulta, locação e devolução. | **Commits:**<br>• Devolução: [`e8379c3`](https://github.com/ovatsugo/calculo_veiculos/commit/e8379c3);<br>• Validação da placa: [`ef27166`](https://github.com/ovatsugo/calculo_veiculos/commit/ef27166);<br>• Opção no menu: [`25c9859`](https://github.com/ovatsugo/calculo_veiculos/commit/25c9859)<br><br>**PRs:**<br>• Banco e interface: [#6](https://github.com/ovatsugo/calculo_veiculos/pull/6) |
@@ -42,17 +41,17 @@ O preenchimento desta seção é **obrigatório**. Cada integrante deve aparecer
 
 | Data | Decisão ou redistribuição | Responsáveis | Evidência |
 |---|---|---|---|
-| [dd/mm] | [Decisão tomada pelo grupo] | [@usuario] | [Issue, PR ou commit] |
 | 29/11 | Base do modelo (`RegraNegocioException`, `Locavel` e `Veiculo`) enviada direto na `main` para liberar os demais requisitos | @nicole-felix | [`10dc496`](https://github.com/ovatsugo/calculo_veiculos/commit/10dc496), [`89f8750`](https://github.com/ovatsugo/calculo_veiculos/commit/89f8750), [`4872e52`](https://github.com/ovatsugo/calculo_veiculos/commit/4872e52) | 
 | 30/11 | Carro e Moto entregues no RF01 com o cálculo de valor como esqueleto; o cálculo real ficou com a responsável pelo RF05 | @nicole-felix, @codedbylaura | [`776b946`](https://github.com/ovatsugo/calculo_veiculos/commit/776b946), [`166ccd1`](https://github.com/ovatsugo/calculo_veiculos/commit/166ccd1), [`6c612f7`](https://github.com/ovatsugo/calculo_veiculos/commit/6c612f7), [`c1c3b04`](https://github.com/ovatsugo/calculo_veiculos/commit/c1c3b04) |
- | 01/12 | Reorganização dos pacotes em `entities`, `services` e `exceptions`, alterando apenas as linhas `package` e `import` | @nicole-felix | [PR #3](https://github.com/ovatsugo/calculo_veiculos/pull/3), [`92df9a4`](https://github.com/ovatsugo/calculo_veiculos/commit/92df9a4) |
-| 02/12 | Bônus de banco de dados e interface gráfica desenvolvidos por @mateusaudiere e integrados como trabalho do grupo, com os demais integrantes como coautores | @mateusaudiere, @ovatsugo, @codedbylaura, @nicole-felix, @anaclarapachecoo | [PR #6](https://github.com/ovatsugo/calculo_veiculos/pull/6) | @nicole-felix | [PR #3](https://github.com/ovatsugo/calculo_veiculos/pull/3), [`92df9a4`](https://github.com/ovatsugo/calculo_veiculos/commit/92df9a4) |
+| 01/12 | Reorganização dos pacotes em `entities`, `services` e `exceptions`, alterando apenas as linhas `package` e `import` | @nicole-felix | [PR #3](https://github.com/ovatsugo/calculo_veiculos/pull/3), [`92df9a4`](https://github.com/ovatsugo/calculo_veiculos/commit/92df9a4) |
+| 01/12 | Opção de cadastro de carros e motos integrada ao menu; erros de regra de negócio exibem o motivo e o menu continua disponível | @nicole-felix | [PR #4](https://github.com/ovatsugo/calculo_veiculos/pull/4), [`9ae710b`](https://github.com/ovatsugo/calculo_veiculos/commit/9ae710b) |
+| 02/12 | Bônus de banco de dados e interface gráfica desenvolvidos por @mateusaudiere e integrados como trabalho do grupo, com os demais integrantes como coautores | @mateusaudiere, @ovatsugo, @codedbylaura, @nicole-felix, @anaclarapachecoo | [PR #6](https://github.com/ovatsugo/calculo_veiculos/pull/6) |
 
 ## 4. Funcionalidades obrigatórias
 
 Atualizar o status somente após implementar e verificar cada requisito.
 
-- [ ] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
+- [X] **RF01** — Cadastro de carros e motocicletas sem placa duplicada.
 - [ ] **RF02** — Cadastro de clientes com identificador único e CPF sem duplicidade.
 - [ ] **RF03** — Listagem e consulta de veículos por placa e disponibilidade.
 - [ ] **RF04** — Registro de locação com cliente, veículo disponível e dias válidos.
@@ -62,18 +61,18 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 ### 4.1 Conceitos de POO a demonstrar
 
-- [ ] Classes, objetos, métodos e construtores.
-- [ ] Encapsulamento, validação de estado e uso pertinente de `this`.
-- [ ] Herança entre tipos de veículos.
-- [ ] Classe abstrata e método abstrato.
-- [ ] Sobrescrita e polimorfismo em operação efetiva.
-- [ ] Interface Java declarada com `interface` e implementada com `implements`.
-- [ ] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
+- [X] Classes, objetos, métodos e construtores.
+- [X] Encapsulamento, validação de estado e uso pertinente de `this`.
+- [X] Herança entre tipos de veículos.
+- [X] Classe abstrata e método abstrato.
+- [X] Sobrescrita e polimorfismo em operação efetiva.
+- [X] Interface Java declarada com `interface` e implementada com `implements`.
+- [X] Tratamento de exceções com `try`, `catch`, `throw` e exceção personalizada.
 
 ## 5. Funcionalidades bônus (opcionais)
 
-- [x] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
-- [x] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
+- [X] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
+- [X] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
 
 Detalhes dos dois bônus (arquitetura, modelo do banco, telas e rotas da API) em [`docs/BANCO_E_INTERFACE.md`](docs/BANCO_E_INTERFACE.md).
 
@@ -90,20 +89,30 @@ Detalhes dos dois bônus (arquitetura, modelo do banco, telas e rotas da API) em
 | Banco de dados (se houver) | H2 Database 2.3 embutido via JDBC (`database/schema.sql`, dados em `database/locadora.mv.db`) |
 | Interface gráfica (se houver) | Web (HTML/CSS/JS na pasta `web/`) servida pelo `HttpServer` do JDK em `http://localhost:8080` |
 
-Estrutura proposta (pode ser adaptada):
-
+Estrutura do projeto:
 ```text
 .
 ├── README.md                        # apresentação, equipe e evidências
 ├── CONTRIBUTING.md                  # padrão de commits e colaboração
 ├── .gitignore                       # arquivos que não devem ser enviados
 ├── .github/
-│   └── pull_request_template.md     # roteiro opcional de revisão
-├── src/                             # código Java implementado pelo grupo
+│   └── pull_request_template.md     # roteiro de revisão
+├── lib/
+│   └── h2-2.3.232.jar               # driver do banco H2
+├── src/
+│   ├── application/                 # Main (console) e MainWeb (interface + banco)
+│   ├── entities/                    # Veiculo, Carro, Moto, Locavel, Cliente, Locacao
+│   ├── services/                    # cadastros, consultas, locação e devolução
+│   ├── exceptions/                  # RegraNegocioException
+│   ├── persistence/                 # DAOs e conexão JDBC
+│   └── web/                         # servidor HTTP da interface
+├── web/                             # HTML, CSS e JS da interface
 ├── docs/
 │   ├── MODELAGEM.md                 # classes e relações
-│   └── CASOS_DE_TESTE.md            # verificações manuais
-└── database/                        # scripts somente se fizer o bônus JDBC
+│   ├── CASOS_DE_TESTE.md            # verificações manuais
+│   └── BANCO_E_INTERFACE.md         # detalhes dos bônus
+└── database/
+    └── schema.sql                   # script do banco
 ```
 
 ## 7. Como compilar e executar
@@ -145,7 +154,10 @@ Para usar outra porta: `java -cp ... application.MainWeb 9090`. O menu de consol
 ## 8. Casos de teste e limitações
 
 Os cenários e resultados estão em [`docs/CASOS_DE_TESTE.md`](docs/CASOS_DE_TESTE.md).  
-**Limitações conhecidas:** [descrever ou indicar “nenhuma identificada após os testes realizados”].
+**Limitações conhecidas:**
+- A placa só é validada quanto a vazio e duplicidade; o formato (por exemplo, padrão Mercosul) não é verificado.
+- O menu de console (`application.Main`) guarda os dados apenas em memória; a persistência existe somente no `MainWeb`.
+- Os valores monetários usam `double`, sem arredondamento especial além da formatação exibida.
 
 ## 9. Histórico de colaboração
 
