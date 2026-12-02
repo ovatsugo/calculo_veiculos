@@ -8,6 +8,7 @@ import services.CadastroClientes;
 import services.CadastroVeiculos;
 import entities.Cliente;
 import services.ConsultaVeiculos;
+import services.ConsultaLocacoes;
 import services.DevolucaoVeiculos;
 import entities.Locacao;
 import entities.Locavel;
@@ -49,7 +50,7 @@ public class Main {
 					opcaoDevolverVeiculo(sc, devolucaoVeiculos);
 					break;
 				case 6:
-					opcaoConsultarLocacoes(registroLocacoes);
+					opcaoConsultarLocacoes(sc, registroLocacoes);
 					break;
 				case 7:
 					opcaoSimularValor(sc, consultaVeiculos);
@@ -156,10 +157,14 @@ public class Main {
 		System.out.println("RF06 ainda não foi implementado.");
 	}
 
-	private static void opcaoConsultarLocacoes(RegistroLocacoes registroLocacoes) {
-		System.out.println("RF07 ainda não foi implementado.");
+	private static void opcaoConsultarLocacoes(Scanner sc, RegistroLocacoes registroLocacoes) {
+		try {
+			ConsultaLocacoes consultaLocacoes = new ConsultaLocacoes(registroLocacoes);
+			new MenuConsultaLocacoes(consultaLocacoes, sc).exibir();
+		} catch (RegraNegocioException e) {
+			System.out.println("Não foi possível consultar as locações: " + e.getMessage());
+		}
 	}
-
 	private static void carregarDadosExemplo(CadastroClientes cadastroClientes, CadastroVeiculos cadastroVeiculos) {
 		try {
 			cadastroClientes.cadastrar("Maria Silva", "123.456.789-09");
