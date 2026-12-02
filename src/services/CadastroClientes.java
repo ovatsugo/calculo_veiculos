@@ -24,6 +24,22 @@ public class CadastroClientes {
         return novo;
     }
 
+    // Recoloca na memória um cliente já gravado no banco, mantendo o mesmo identificador.
+    public void restaurar(Cliente cliente) throws RegraNegocioException {
+        if (cliente == null) {
+            throw new RegraNegocioException("Cliente inválido.");
+        }
+        for (Cliente c : clientes) {
+            if (c.getId() == cliente.getId() || c.getCpf().equals(cliente.getCpf())) {
+                throw new RegraNegocioException("Cliente duplicado ao carregar o banco de dados.");
+            }
+        }
+        clientes.add(cliente);
+        if (cliente.getId() >= proximoId) {
+            proximoId = cliente.getId() + 1;
+        }
+    }
+
     public Cliente buscarPorId(int id) throws RegraNegocioException {
         for (Cliente c : clientes) {
             if (c.getId() == id) {

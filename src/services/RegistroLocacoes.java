@@ -36,6 +36,14 @@ public class RegistroLocacoes {
 		return locacao;
 	}
 
+	// Recoloca na memória uma locação já gravada no banco (a disponibilidade do veículo vem do próprio banco).
+	public void restaurar(Locacao locacao) throws RegraNegocioException {
+		if (locacao == null) {
+			throw new RegraNegocioException("Locação inválida.");
+		}
+		locacoes.add(locacao);
+	}
+
 	public List<Locacao> listar() {
         return Collections.unmodifiableList(locacoes);
     }

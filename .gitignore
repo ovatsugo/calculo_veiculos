@@ -1,6 +1,7 @@
 # Java
 *.class
 *.jar
+!lib/*.jar
 *.war
 *.ear
 bin/
@@ -31,3 +32,8 @@ secrets.properties
 *.log
 *.tmp
 *.bak
+
+# Banco de dados local (gerado ao executar o MainWeb)
+database/*.mv.db
+database/*.trace.db
+database/*.lock.db
