@@ -141,7 +141,31 @@ public class Main {
 	}
 
 	private static void opcaoCadastrarVeiculo(Scanner sc, CadastroVeiculos cadastroVeiculos) {
-		System.out.println("RF01 ainda não foi implementado.");
+		System.out.println("\n--- Cadastrar veículo ---");
+		try {
+			System.out.println("1 - Carro");
+			System.out.println("2 - Moto");
+			int tipo = lerInteiro(sc, "Tipo do veículo: ");
+			if (tipo != 1 && tipo != 2) {
+				throw new RegraNegocioException("Tipo inválido. Escolha 1 (Carro) ou 2 (Moto).");
+			}
+
+			String placa = lerTexto(sc, "Placa: ");
+			String modelo = lerTexto(sc, "Modelo: ");
+			double valorDiaria = lerDecimal(sc, "Valor da diária (R$): ");
+
+			Veiculo veiculo;
+			if (tipo == 1) {
+				veiculo = cadastroVeiculos.cadastrarCarro(placa, modelo, valorDiaria);
+			} else {
+				veiculo = cadastroVeiculos.cadastrarMoto(placa, modelo, valorDiaria);
+			}
+
+			System.out.println("\nVeículo cadastrado com sucesso!");
+			System.out.println(veiculo);
+		} catch (RegraNegocioException e) {
+			System.out.println("Não foi possível cadastrar o veículo: " + e.getMessage());
+		}
 	}
 
 	private static void opcaoCadastrarCliente(Scanner sc, CadastroClientes cadastroClientes) {
