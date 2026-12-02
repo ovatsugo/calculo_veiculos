@@ -12,6 +12,6 @@ Registrar dados fictícios, procedimento, resultado esperado, resultado observad
 | CT06 | Informar 0 dias para locação | Operação recusada com mensagem clara | [preencher] | [pendente] |
 | CT07 | Devolver veículo de locação ativa | Locação encerrada e veículo disponível | [preencher] | [pendente] |
 | CT08 | Devolver veículo sem locação ativa | Operação recusada | [preencher] | [pendente] |
-| CT09 | Reiniciar aplicativo após cadastrar dados (somente bônus JDBC) | Dados persistidos recuperados | [preencher] | [não aplicável / pendente] |
+| CT09 | Reiniciar aplicativo após cadastrar dados (somente bônus JDBC) | Dados persistidos recuperados | Após fechar e abrir o `MainWeb`, clientes, veículos, locações e disponibilidade foram recuperados do banco H2 | Aprovado |
 
 **Observação:** os valores indicados em CT03 e CT04 são dados fictícios de teste que aplicam as fórmulas do enunciado.

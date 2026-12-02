@@ -71,8 +71,10 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 ## 5. Funcionalidades bônus (opcionais)
 
-- [ ] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
-- [ ] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
+- [x] **Banco de dados (+0,5)**: integração funcional com banco relacional, armazenamento e recuperação dos registros, persistência entre execuções e instruções de configuração.
+- [x] **Interface gráfica (+0,5)**: telas funcionais integradas a cadastro, consulta, locação e devolução.
+
+Detalhes dos dois bônus (arquitetura, modelo do banco, telas e rotas da API) em [`docs/BANCO_E_INTERFACE.md`](docs/BANCO_E_INTERFACE.md).
 
 **Observação:** a interface Java exigida no código é diferente da interface gráfica bônus. Os bônus são independentes e a nota total é limitada a 10,0.
 
@@ -80,12 +82,12 @@ Atualizar o status somente após implementar e verificar cada requisito.
 
 | Item | Escolha do grupo |
 |---|---|
-| Versão do JDK | [informar] |
+| Versão do JDK | 17 ou superior (testado com JDK 21) |
 | IDE | [Eclipse] |
-| Organização de pacotes | [informar] |
-| Biblioteca ou gerenciador de dependências (se houver) | [informar] |
-| Banco de dados (se houver) | [informar] |
-| Interface gráfica (se houver) | [informar] |
+| Organização de pacotes | `application`, `entities`, `services`, `exceptions`, `persistence` (JDBC), `web` (servidor da interface) |
+| Biblioteca ou gerenciador de dependências (se houver) | Sem gerenciador; único JAR externo: `lib/h2-2.3.232.jar` |
+| Banco de dados (se houver) | H2 Database 2.3 embutido via JDBC (`database/schema.sql`, dados em `database/locadora.mv.db`) |
+| Interface gráfica (se houver) | Web (HTML/CSS/JS na pasta `web/`) servida pelo `HttpServer` do JDK em `http://localhost:8080` |
 
 Estrutura proposta (pode ser adaptada):
 
@@ -105,11 +107,37 @@ Estrutura proposta (pode ser adaptada):
 
 ## 7. Como compilar e executar
 
-**Pré-requisitos:** [versão do Java, dependências e eventuais configurações].
+**Pré-requisitos:** JDK 17 ou superior. O driver do banco já está em `lib/h2-2.3.232.jar` (nada para instalar).
 
-**Passo 1:** [comando ou procedimento exato para compilar/importar na IDE].  
-**Passo 2:** [comando ou procedimento exato para executar].  
-**Passo 3:** [exemplo de uso com dados fictícios].
+Há dois pontos de entrada:
+
+| Classe | O que abre | Persistência |
+|---|---|---|
+| `application.Main` | Menu de console (requisitos obrigatórios) | Em memória |
+| `application.MainWeb` | Interface gráfica + banco de dados (bônus) | Banco H2 (`database/locadora.mv.db`) |
+
+**No Eclipse**
+
+1. *File → Import → Existing Projects into Workspace* (ou crie um projeto Java apontando para esta pasta) e marque `src` como pasta de código-fonte.
+2. Clique com o botão direito em `lib/h2-2.3.232.jar` → *Build Path → Add to Build Path*.
+3. Execute `src/application/MainWeb.java` (*Run As → Java Application*). O navegador abre em `http://localhost:8080`. O diretório de trabalho deve ser a raiz do projeto (padrão do Eclipse).
+4. Para encerrar, pressione ENTER no console do Eclipse.
+
+**No terminal** (a partir da raiz do projeto)
+
+```bash
+# Linux / macOS
+javac -encoding UTF-8 -d bin -cp lib/h2-2.3.232.jar $(find src -name "*.java")
+java -cp "bin:lib/h2-2.3.232.jar" application.MainWeb
+
+# Windows (PowerShell)
+javac -encoding UTF-8 -d bin -cp lib/h2-2.3.232.jar (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp "bin;lib/h2-2.3.232.jar" application.MainWeb
+```
+
+Para usar outra porta: `java -cp ... application.MainWeb 9090`. O menu de console continua com `java -cp bin application.Main`.
+
+**Exemplo de uso:** no Painel, clique em *Carregar dados de exemplo* (clientes e veículos fictícios). Depois use *Nova locação*: escolha o cliente, o veículo e os dias. O valor é calculado pelo Java. Registre a devolução em *Devolução*. Feche e abra o `MainWeb` de novo: os dados continuam lá. Para zerar o banco, apague `database/locadora.mv.db` com o programa fechado.
 
 > Antes da entrega, substitua esta seção por instruções que outra pessoa consiga reproduzir. Não inclua senhas nem dados reais de clientes.
 
