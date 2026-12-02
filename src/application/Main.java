@@ -33,35 +33,35 @@ public class Main {
 				opcao = lerInteiro(sc, "Escolha uma opção: ");
 
 				switch (opcao) {
-				case 1:
-					opcaoCadastrarVeiculo(sc, cadastroVeiculos);
-					break;
-				case 2:
-					opcaoCadastrarCliente(sc, cadastroClientes);
-					break;
-				case 3:
-					opcaoConsultarVeiculos(sc, consultaVeiculos);
-					break;
-				case 4:
-					opcaoRegistrarLocacao(sc, cadastroClientes, consultaVeiculos, registroLocacoes);
-					break;
-				case 5:
-					opcaoDevolverVeiculo(sc, devolucaoVeiculos);
-					break;
-				case 6:
-					opcaoConsultarLocacoes(registroLocacoes);
-					break;
-				case 7:
-					opcaoSimularValor(sc, consultaVeiculos);
-					break;
-				case 8:
-					carregarDadosExemplo(cadastroClientes, cadastroVeiculos);
-					break;
-				case 0:
-					System.out.println("Encerrando o sistema. Até logo!");
-					break;
-				default:
-					System.out.println("Opção inválida. Escolha um número do menu.");
+					case 1:
+						opcaoCadastrarVeiculo(sc, cadastroVeiculos);
+						break;
+					case 2:
+						opcaoCadastrarCliente(sc, cadastroClientes);
+						break;
+					case 3:
+						opcaoConsultarVeiculos(sc, consultaVeiculos);
+						break;
+					case 4:
+						opcaoRegistrarLocacao(sc, cadastroClientes, consultaVeiculos, registroLocacoes);
+						break;
+					case 5:
+						opcaoDevolverVeiculo(sc, devolucaoVeiculos);
+						break;
+					case 6:
+						opcaoConsultarLocacoes(registroLocacoes);
+						break;
+					case 7:
+						opcaoSimularValor(sc, consultaVeiculos);
+						break;
+					case 8:
+						carregarDadosExemplo(cadastroClientes, cadastroVeiculos);
+						break;
+					case 0:
+						System.out.println("Encerrando o sistema. Até logo!");
+						break;
+					default:
+						System.out.println("Opção inválida. Escolha um número do menu.");
 				}
 			} catch (RegraNegocioException e) {
 				System.out.println("Erro: " + e.getMessage());
@@ -88,7 +88,7 @@ public class Main {
 	}
 
 	private static void opcaoRegistrarLocacao(Scanner sc, CadastroClientes cadastroClientes,
-			ConsultaVeiculos consultaVeiculos, RegistroLocacoes registroLocacoes) {
+											  ConsultaVeiculos consultaVeiculos, RegistroLocacoes registroLocacoes) {
 
 		System.out.println("\n--- Registrar locação ---");
 		try {
@@ -169,11 +169,67 @@ public class Main {
 	}
 
 	private static void opcaoCadastrarCliente(Scanner sc, CadastroClientes cadastroClientes) {
-		System.out.println("RF02 ainda não foi implementado.");
+		System.out.println("\n--- Cadastrar cliente ---");
+		try {
+			String nome = lerTexto(sc, "Nome: ");
+			String cpf = lerTexto(sc, "CPF (somente números ou 000.000.000-00): ");
+
+			Cliente cliente = cadastroClientes.cadastrar(nome, cpf);
+
+			System.out.println("\nCliente cadastrado com sucesso!");
+			System.out.println(cliente);
+		} catch (RegraNegocioException e) {
+			System.out.println("Não foi possível cadastrar o cliente: " + e.getMessage());
+		}
 	}
 
 	private static void opcaoConsultarVeiculos(Scanner sc, ConsultaVeiculos consultaVeiculos) {
-		System.out.println("RF03 ainda não foi implementado.");
+		System.out.println("\n--- Consultar veículos ---");
+		try {
+			System.out.println("1 - Listar todos os veículos");
+			System.out.println("2 - Listar veículos disponíveis");
+			System.out.println("3 - Consultar veículo por placa");
+			System.out.println("4 - Verificar disponibilidade por placa");
+			System.out.println("0 - Voltar");
+			int escolha = lerInteiro(sc, "Escolha uma consulta: ");
+
+			switch (escolha) {
+				case 1:
+					List<Veiculo> todos = consultaVeiculos.listar();
+					if (todos.isEmpty()) {
+						System.out.println("Nenhum veículo cadastrado.");
+					}
+					for (Veiculo v : todos) {
+						System.out.println("  " + v);
+					}
+					break;
+				case 2:
+					List<Veiculo> disponiveis = consultaVeiculos.listarDisponiveis();
+					if (disponiveis.isEmpty()) {
+						System.out.println("Nenhum veículo disponível no momento.");
+					}
+					for (Veiculo v : disponiveis) {
+						System.out.println("  " + v);
+					}
+					break;
+				case 3:
+					String placaBusca = lerTexto(sc, "Placa: ");
+					System.out.println(consultaVeiculos.buscarPorPlaca(placaBusca));
+					break;
+				case 4:
+					String placaVerificacao = lerTexto(sc, "Placa: ");
+					boolean disponivel = consultaVeiculos.verificarDisponibilidade(placaVerificacao);
+					System.out.println("O veículo " + placaVerificacao.trim().toUpperCase() + " está "
+							+ (disponivel ? "disponível." : "locado."));
+					break;
+				case 0:
+					break;
+				default:
+					System.out.println("Opção inválida. Escolha um número do submenu.");
+			}
+		} catch (RegraNegocioException e) {
+			System.out.println("Não foi possível consultar: " + e.getMessage());
+		}
 	}
 
 	private static void opcaoDevolverVeiculo(Scanner sc, DevolucaoVeiculos devolucaoVeiculos) {
