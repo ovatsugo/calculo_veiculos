@@ -234,7 +234,16 @@ public class Main {
 	}
 
 	private static void opcaoDevolverVeiculo(Scanner sc, DevolucaoVeiculos devolucaoVeiculos) {
-		System.out.println("RF06 ainda não foi implementado.");
+		System.out.println("\n--- Devolver veículo ---");
+		try {
+			String placa = lerTexto(sc, "Placa do veículo: ");
+			Locacao encerrada = devolucaoVeiculos.devolver(placa);
+
+			System.out.println("\nDevolução registrada com sucesso!");
+			System.out.println(encerrada);
+		} catch (RegraNegocioException e) {
+			System.out.println("Não foi possível devolver o veículo: " + e.getMessage());
+		}
 	}
 
 	private static void opcaoConsultarLocacoes(Scanner sc, RegistroLocacoes registroLocacoes) {
