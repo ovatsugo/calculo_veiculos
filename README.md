@@ -16,7 +16,7 @@
 | Apresentação | **07/12/2026** | Demonstração, explicação técnica e arguição individual |
 
 **Link do repositório:** https://github.com/ovatsugo/calculo_veiculos  
-**Commit da entrega (hash):** `**Commit da entrega (hash):** `a58cf5778362bb588f917d00e1d44d3b6a586cd4``  
+**Commit da entrega (hash):** `a58cf5778362bb588f917d00e1d44d3b6a586cd4`  
 **Tag da entrega:** `entrega-2026-12-02`
 
 ## 2. Objetivo
