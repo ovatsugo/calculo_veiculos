@@ -88,7 +88,7 @@ Detalhes dos dois bônus (arquitetura, modelo do banco, telas e rotas da API) em
 | Item | Escolha do grupo |
 |---|---|
 | Versão do JDK | 17 ou superior (testado com JDK 21) |
-| IDE | [Eclipse] |
+| IDE | Eclipse, VS Code e IntelliJ  |
 | Organização de pacotes | `application`, `entities`, `services`, `exceptions`, `persistence` (JDBC), `web` (servidor da interface) |
 | Biblioteca ou gerenciador de dependências (se houver) | Sem gerenciador; único JAR externo: `lib/h2-2.3.232.jar` |
 | Banco de dados (se houver) | H2 Database 2.3 embutido via JDBC (`database/schema.sql`, dados em `database/locadora.mv.db`) |
@@ -122,23 +122,93 @@ Estrutura do projeto:
 
 ## 7. Como compilar e executar
 
-**Pré-requisitos:** JDK 17 ou superior. O driver do banco já está em `lib/h2-2.3.232.jar` (nada para instalar).
+### 7.1 Pré-requisitos
+
+| Item | Versão ou detalhe |
+|---|---|
+| JDK (Java Development Kit) | 17 ou superior (testado com JDK 21). Precisa ser um **JDK**, não apenas o JRE |
+| Eclipse | **Eclipse IDE for Java Developers**, em versão recente (para JDK 21, use a 2023-12 ou mais nova) |
+| Git | Opcional, para clonar o repositório |
+| Driver do banco | Já incluído em `lib/h2-2.3.232.jar` (nada para instalar) |
 
 Há dois pontos de entrada:
 
 | Classe | O que abre | Persistência |
 |---|---|---|
 | `application.Main` | Menu de console (requisitos obrigatórios) | Em memória |
-| `application.MainWeb` | Interface gráfica + banco de dados (bônus) | Banco H2 (`database/locadora.mv.db`) |
+| `application.MainWeb` | Interface gráfica web + banco de dados (bônus) | Banco H2 (`database/locadora.mv.db`) |
 
-**No Eclipse**
+### 7.2 Obter o projeto
 
-1. *File → Import → Existing Projects into Workspace* (ou crie um projeto Java apontando para esta pasta) e marque `src` como pasta de código-fonte.
-2. Clique com o botão direito em `lib/h2-2.3.232.jar` → *Build Path → Add to Build Path*.
-3. Execute `src/application/MainWeb.java` (*Run As → Java Application*). O navegador abre em `http://localhost:8080`. O diretório de trabalho deve ser a raiz do projeto (padrão do Eclipse).
-4. Para encerrar, pressione ENTER no console do Eclipse.
+**Opção A: clonar pelo Eclipse**
 
-**No terminal** (a partir da raiz do projeto)
+1. Vá em *File → Import… → Git → Projects from Git → Next*.
+2. Escolha **Clone URI** e clique em *Next*.
+3. No campo **URI**, cole `https://github.com/ovatsugo/calculo_veiculos.git`. Os demais campos são preenchidos automaticamente. Clique em *Next*.
+4. Marque a branch `main` e clique em *Next*.
+5. Escolha a pasta de destino e clique em *Next*.
+6. Selecione **Import existing Eclipse projects**, marque o projeto `calculo_veiculos` e clique em *Finish*.
+
+**Opção B: baixar o ZIP**
+
+1. No GitHub, clique em *Code → Download ZIP* e extraia a pasta.
+2. No Eclipse, vá em *File → Import… → General → Existing Projects into Workspace → Next*.
+3. Em **Select root directory**, escolha a pasta extraída, marque o projeto e clique em *Finish*.
+
+> Se o Eclipse não reconhecer a pasta como projeto, crie um em *File → New → Java Project*, desmarque *Use default location*, aponte para a pasta do repositório e siga o item 7.3.
+
+### 7.3 Configurar o projeto
+
+Clique com o botão direito no projeto e abra *Properties*.
+
+1. **JRE:** em *Java Build Path → Libraries*, confira que **JRE System Library** usa Java 17 ou superior. Se aparecer *unbound*, clique em *Edit… → Alternate JRE* e escolha um JDK. Se a lista estiver vazia, cadastre-o em *Window → Preferences → Java → Installed JREs → Add… → Standard VM*, apontando para a pasta do JDK.
+2. **Nível do compilador:** em *Java Compiler*, desmarque *Use compliance from execution environment* se necessário e escolha **17** ou superior.
+3. **Pasta de código-fonte:** em *Java Build Path → Source*, confira que `src` está na lista. Se não estiver, clique em *Add Folder…* e marque `src`. A pasta de saída é `bin`.
+4. **Driver do banco:** em *Java Build Path → Libraries → Classpath*, confira que `lib/h2-2.3.232.jar` aparece. Se não aparecer, clique em *Add JARs…*, escolha `calculo_veiculos/lib/h2-2.3.232.jar` e confirme. Outra forma: clique com o botão direito em `lib/h2-2.3.232.jar` no Package Explorer e escolha *Build Path → Add to Build Path*.
+5. **Codificação:** em *Resource*, deixe **Text file encoding** em **UTF-8**, para os acentos aparecerem corretamente.
+6. Clique em *Apply and Close*.
+
+### 7.4 Compilar
+
+O Eclipse compila automaticamente ao salvar, desde que *Project → Build Automatically* esteja marcado. Para forçar uma compilação completa:
+
+1. Vá em *Project → Clean…*.
+2. Escolha **Clean projects selected below**, marque `calculo_veiculos` e clique em *Clean*.
+3. Abra *Window → Show View → Problems* e confira que **não há erros** (avisos podem aparecer).
+
+As classes compiladas são geradas na pasta `bin`.
+
+### 7.5 Executar
+
+**Menu de console (`application.Main`)**
+
+1. No Package Explorer, abra `src/application/Main.java`.
+2. Clique com o botão direito no arquivo e escolha *Run As → Java Application*.
+3. Na aba **Console**, clique na área de texto, digite o número da opção e pressione Enter. Digite `0` para sair.
+
+**Interface gráfica com banco de dados (`application.MainWeb`)**
+
+1. Clique com o botão direito em `src/application/MainWeb.java` e escolha *Run As → Java Application*.
+2. A aba **Console** mostra "Acesse: http://localhost:8080". O navegador abre sozinho. Se não abrir, copie o endereço e cole no navegador.
+3. Para encerrar, clique na aba **Console** e pressione **Enter**. O programa informa que os dados foram salvos. Evite o botão vermelho de parar.
+
+**Diretório de trabalho:** o programa precisa rodar a partir da raiz do projeto, porque lê `database/schema.sql` por caminho relativo. No Eclipse isso já é o padrão. Para conferir, abra *Run → Run Configurations… → Java Application → MainWeb → Arguments* e veja que **Working directory** está em *Default*.
+
+**Outra porta:** se a 8080 estiver ocupada, em *Run Configurations… → MainWeb → Arguments → Program arguments*, digite `9090` e execute de novo. O endereço passa a ser `http://localhost:9090`.
+
+### 7.6 Exemplo de uso
+
+1. Execute o `MainWeb`. No **Painel**, clique em *Carregar dados de exemplo* (clientes e veículos fictícios).
+2. Em *Nova locação*, escolha o cliente, o veículo e a quantidade de dias. O valor é calculado pelo Java.
+3. Em *Devolução*, registre a devolução do veículo.
+4. Encerre o programa com Enter, execute o `MainWeb` novamente e confira que os dados continuam lá.
+5. Para zerar o banco, **feche o programa**, apague o arquivo `database/locadora.mv.db` (no Eclipse, atualize a pasta com `F5`) e execute de novo.
+
+No menu de console (`Main`), a opção 8 carrega dados de exemplo, e os dados ficam apenas em memória.
+
+### 7.7 Alternativa: compilar pelo terminal
+
+A partir da raiz do projeto, com o JDK no `PATH`:
 
 ```bash
 # Linux / macOS
@@ -150,11 +220,18 @@ javac -encoding UTF-8 -d bin -cp lib/h2-2.3.232.jar (Get-ChildItem -Recurse src 
 java -cp "bin;lib/h2-2.3.232.jar" application.MainWeb
 ```
 
-Para usar outra porta: `java -cp ... application.MainWeb 9090`. O menu de console continua com `java -cp bin application.Main`.
+Para outra porta, acrescente o número no fim: `application.MainWeb 9090`. O menu de console roda com `java -cp bin application.Main`.
 
-**Exemplo de uso:** no Painel, clique em *Carregar dados de exemplo* (clientes e veículos fictícios). Depois use *Nova locação*: escolha o cliente, o veículo e os dias. O valor é calculado pelo Java. Registre a devolução em *Devolução*. Feche e abra o `MainWeb` de novo: os dados continuam lá. Para zerar o banco, apague `database/locadora.mv.db` com o programa fechado.
+### 7.8 Problemas comuns
 
-> Antes da entrega, substitua esta seção por instruções que outra pessoa consiga reproduzir. Não inclua senhas nem dados reais de clientes.
+| Sintoma | Causa provável | Solução |
+|---|---|---|
+| Erros vermelhos em `Veiculo`, `Json` e outras classes | JRE antigo ou nível do compilador abaixo de 17 | Ajustar o JRE e o nível do compilador (item 7.3) |
+| `ClassNotFoundException` ou erro de driver ao abrir o banco | `h2-2.3.232.jar` fora do Build Path | Adicionar o jar (item 7.3, passo 4) |
+| "Arquivo ...schema.sql não encontrado" | Diretório de trabalho diferente da raiz do projeto | Restaurar **Working directory** para *Default* |
+| "Não foi possível conectar ao banco... outra instância não está aberta" | O `MainWeb` já está rodando em outra janela | Encerrar a outra execução com Enter no console dela |
+| Porta 8080 ocupada | Outro programa usando a porta | Usar o argumento `9090` (item 7.5) |
+| Acentos aparecem como `?` | Codificação do console ou dos arquivos | Deixar os arquivos em UTF-8 (item 7.3, passo 5) |
 
 ## 8. Casos de teste e limitações
 
